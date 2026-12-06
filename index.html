@@ -47,6 +47,12 @@ input:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2p
 .ok{background:var(--blue);color:var(--on)}
 .no{background:none;color:var(--muted);border:1px solid var(--line)!important}
 .empty{color:var(--muted);margin:0}
+select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.row select{width:auto;padding:8px}
+#addrow select{margin-top:8px}
+#addrow .btn{margin-top:12px}
+.mrow{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:8px;text-align:start}
+.mrow span{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -99,7 +105,22 @@ input:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2p
     <h2>Join requests<span class="badge" id="count">0</span></h2>
     <div id="list"></div>
   </div>
-  <div class="card"><p class="empty">Your file managers will appear here.</p></div>
+  <div class="card"><h2>Managers</h2><div id="mgrs"></div></div>
+  <form class="card" id="newmgr" hidden>
+    <h2>New manager</h2>
+    <label for="mn">Name</label><input id="mn" dir="auto" required>
+    <label for="mo">Owner</label><select id="mo"></select>
+    <button class="btn" type="submit">Create manager</button>
+  </form>
+</section>
+
+<section id="mgr" hidden>
+  <div class="bar">
+    <button class="btn ghost" id="back">Back</button>
+    <div><strong id="mname"></strong><small>Members and roles</small></div>
+  </div>
+  <div class="card"><div id="members"></div></div>
+  <div class="card" id="addbox" hidden><h2>Add member</h2><div id="addrow"></div></div>
 </section>
 
 </main>
