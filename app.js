@@ -17,7 +17,7 @@ const MSG = {
   "auth/too-many-requests": "Too many attempts. Try again in a few minutes.",
   "auth/network-request-failed": "No connection. Check your internet."
 };
-const msg = e => MSG[e.code] || "Something went wrong. Try again.";
+const msg = e => MSG[e.code] || ("Error: " + (e.code || e.message));
 
 function tab(n) {
   $("signin").hidden = n !== 1; $("signup").hidden = n !== 2;
