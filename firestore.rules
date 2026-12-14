@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function me() { return get(/databases/$(db)/documents/users/$(request.auth.uid)).data; }
+    function signedIn() { return request.auth != null; }
+    function isApproved() { return signedIn() && me().status == 'approved'; }
+    function isAdmin() { return isApproved() && me().role == 'admin'; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin()
+                     || (isApproved() && resource.data.status == 'approved'));
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'status', 'createdAt'])
+        && request.resource.data.role == 'member'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if signedIn() && isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['approved', 'rejected', 'blocked'];
+      allow delete: if false;
+    }
+
+    match /spaces/{sid} {
+      allow read: if signedIn() && (isAdmin() || request.auth.uid in resource.data.memberIds);
+
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'type', 'createdBy', 'memberIds', 'roles', 'createdAt'])
+        && request.resource.data.type in ['family', 'case', 'work', 'custom']
+        && request.resource.data.createdBy == request.auth.uid;
+
+      allow update: if signedIn() && (isAdmin() || (
+        resource.data.roles[request.auth.uid] == 'owner'
+        && request.resource.data.roles[request.auth.uid] == 'owner'
+        && request.resource.data.keys().hasOnly(['name', 'type', 'createdBy', 'memberIds', 'roles', 'createdAt'])
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.createdBy == resource.data.createdBy));
+
+      allow delete: if isAdmin();
+    }
+  }
+}

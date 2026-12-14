@@ -1,0 +1,43 @@
+:root{--bg:#FAF6EF;--card:#fff;--ink:#23201C;--muted:#7A6F66;--line:#E8DFD3;--ac:#E4572E;--on:#fff;--soft:#FBE3DB;--bad:#B3261E}
+@media (prefers-color-scheme:dark){:root{--bg:#151210;--card:#211C19;--ink:#F4EDE4;--muted:#A89C90;--line:#352E29;--ac:#FF7A59;--on:#1A0F0B;--soft:#3A2620;--bad:#FF8A80}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.5 Manrope,"Noto Sans Malayalam",system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top)}
+[hidden]{display:none!important}
+main{max-width:480px;margin:0 auto;padding:20px 18px 110px}
+.logo{width:60px;height:60px;border-radius:18px;display:block}
+.hero{padding:28px 0 20px}
+.hero .logo{margin-bottom:18px}
+h1{font-size:30px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.5px}
+h2{font-size:20px;margin:0 0 12px;font-weight:700}
+.sub{color:var(--muted);margin:6px 0 0}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tabs button{flex:1;border:1.5px solid var(--line);background:none;color:var(--muted);padding:10px;border-radius:99px;font:inherit;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px}
+select{margin-top:8px}
+label+select{margin-top:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{width:100%;margin-top:18px;border:0;border-radius:99px;padding:14px;font:inherit;font-weight:700;background:var(--ac);color:var(--on)}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line);margin-top:10px}
+#err{color:var(--bad);min-height:22px;margin:12px 0 0;font-size:14px}
+.row{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row>div{flex:1;min-width:0}
+.row b,.row span{display:block;overflow:hidden;text-overflow:ellipsis}
+.row span,.srow span{color:var(--muted);font-size:14px}
+.row select{width:auto;margin:0;padding:8px}
+.row button{border:0;border-radius:99px;padding:8px 14px;font:inherit;font-weight:700}
+.ok{background:var(--ac);color:var(--on)}
+.no{background:none;color:var(--muted);border:1.5px solid var(--line)!important}
+.empty{color:var(--muted);margin:0}
+.chip{display:inline-block;background:var(--soft);color:var(--ac);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-inline-start:8px}
+.srow{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.srow b{font-size:17px}
+.back{width:auto;margin:0 0 14px;padding:8px 16px}
+#addrow .btn{margin-top:14px}
+nav{position:fixed;inset:auto 0 0 0;display:flex;gap:6px;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:200px;border:0;background:none;color:var(--muted);padding:10px;border-radius:99px;font:inherit;font-weight:700}
+nav button[aria-current=true]{background:var(--soft);color:var(--ac)}
